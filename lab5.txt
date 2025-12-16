@@ -1,0 +1,130 @@
+import 'dart:async';
+
+// Клас Зміна
+class Zmina {
+  int _kilkistKompyuteriv;
+
+  Zmina(this._kilkistKompyuteriv);
+
+  int get kilkistKompyuteriv => _kilkistKompyuteriv;
+
+  set kilkistKompyuteriv(int value) {
+    if (value >= 0) {
+      _kilkistKompyuteriv = value;
+    } else {
+      print("Кількість не може бути від’ємною!");
+    }
+  }
+
+  @override
+  String toString() {
+    return "Зміна: $_kilkistKompyuteriv комп’ютерів";
+  }
+}
+
+// Клас Майстерня
+class Maisternya {
+  String _nazva;
+  String _adres;
+  List<Zmina> _zminy = [];
+
+  Maisternya(this._nazva, this._adres);
+
+  void dodatyZminu(Zmina zmina) => _zminy.add(zmina);
+
+  int zahalnaKilkistKompyuteriv() =>
+      _zminy.fold(0, (sum, z) => sum + z.kilkistKompyuteriv);
+
+  Zmina? zminaZMaxKompyuteramy() {
+    if (_zminy.isEmpty) return null;
+    return _zminy.reduce((a, b) =>
+        a.kilkistKompyuteriv > b.kilkistKompyuteriv ? a : b);
+  }
+
+  int dovzhynaVulytsi() => _adres.length;
+
+  void pokazatyInformatsiyu() {
+    print("Майстерня: $_nazva, Адреса: $_adres");
+    for (var z in _zminy) {
+      print(" - ${z.kilkistKompyuteriv} комп’ютерів");
+    }
+    print("Сумарна кількість: ${zahalnaKilkistKompyuteriv()}");
+    print("Найбільша зміна: ${zminaZMaxKompyuteramy()?.kilkistKompyuteriv}");
+  }
+}
+
+//GENERIC-КЛАС
+class Repository<T> {
+  final List<T> _items = [];
+
+  void addItem(T item) => _items.add(item);
+
+  List<T> findByCondition(bool Function(T) condition) =>
+      _items.where(condition).toList();
+
+  List<R> convertAll<R>(R Function(T) converter) =>
+      _items.map(converter).toList();
+
+  void printAll() {
+    for (var item in _items) {
+      print(item);
+    }
+  }
+
+  
+  Future<void> asyncAddItem(T item) {
+    return Future(() {
+      _items.add(item);
+      print("Асинхронно додано елемент: $item");
+    });
+  }
+
+  Future<List<T>> asyncFindByCondition(bool Function(T) condition) {
+    try {
+      var result = _items.where(condition).toList();
+      return Future.value(result);
+    } catch (e) {
+      return Future.error("Помилка пошуку: $e");
+    }
+  }
+
+  Future<List<R>> asyncConvertAll<R>(R Function(T) converter) {
+    return Future(() {
+      return _items.map(converter).toList();
+    });
+  }
+}
+
+Future<void> obrabnytyRepository() async {
+  var repo = Repository<Zmina>();
+
+  try {
+    print("\n=== Асинхронна обробка почалася ===");
+
+    await repo.asyncAddItem(Zmina(10));
+    await repo.asyncAddItem(Zmina(25));
+    await repo.asyncAddItem(Zmina(15));
+
+    var result = await repo.asyncFindByCondition((z) => z.kilkistKompyuteriv > 12);
+    print("Результат пошуку (>12): $result");
+
+    var numbers = await repo.asyncConvertAll<int>((z) => z.kilkistKompyuteriv);
+    print("Перетворено у список чисел: $numbers");
+
+    print("=== Асинхронна обробка завершена ===");
+  } catch (e) {
+    print("Помилка під час обробки: $e");
+  }
+}
+
+void main() async {
+  var maisternya = Maisternya("КомпСервіс", "вул. Природна, 10");
+  maisternya.dodatyZminu(Zmina(12));
+  maisternya.dodatyZminu(Zmina(20));
+  maisternya.dodatyZminu(Zmina(17));
+
+  maisternya.pokazatyInformatsiyu();
+
+  // Виклик асинхронної частини
+  await obrabnytyRepository();
+}

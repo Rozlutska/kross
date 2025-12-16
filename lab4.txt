@@ -1,0 +1,130 @@
+class Zmina {
+  int _kilkistKompyuteriv;
+
+  Zmina(this._kilkistKompyuteriv);
+
+  int get kilkistKompyuteriv => _kilkistKompyuteriv;
+
+  set kilkistKompyuteriv(int value) {
+    if (value >= 0) {
+      _kilkistKompyuteriv = value;
+    } else {
+      print("Кількість не може бути від’ємною!");
+    }
+  }
+
+  @override
+  String toString() {
+    return "Зміна: $_kilkistKompyuteriv відремонтованих комп’ютерів";
+  }
+}
+
+class Maisternya {
+  String _nazva;
+  String _adres;
+  List<Zmina> _zminy = [];
+
+  Maisternya(this._nazva, this._adres);
+
+  String get nazva => _nazva;
+  set nazva(String value) => _nazva = value;
+
+  String get adres => _adres;
+  set adres(String value) => _adres = value;
+
+  void dodatyZminu(Zmina zmina) {
+    _zminy.add(zmina);
+  }
+
+  int zahalnaKilkistKompyuteriv() {
+    int sum = 0;
+    for (var z in _zminy) {
+      sum += z.kilkistKompyuteriv;
+    }
+    return sum;
+  }
+
+  Zmina? zminaZMaxKompyuteramy() {
+    if (_zminy.isEmpty) return null;
+    Zmina maxZmina = _zminy[0];
+    for (var z in _zminy) {
+      if (z.kilkistKompyuteriv > maxZmina.kilkistKompyuteriv) {
+        maxZmina = z;
+      }
+    }
+    return maxZmina;
+  }
+
+  int dovzhynaVulytsi() {
+    return _adres.length;
+  }
+
+  void pokazatyInformatsiyu() {
+    print("Майстерня: $_nazva");
+    print("Адреса: $_adres");
+    print("Зміни:");
+    for (var z in _zminy) {
+      print(" - ${z.kilkistKompyuteriv} комп’ютерів");
+    }
+    print("Загальна кількість відремонтованих комп’ютерів: ${zahalnaKilkistKompyuteriv()}");
+    print("Довжина назви вулиці: ${dovzhynaVulytsi()}");
+
+    var maxZ = zminaZMaxKompyuteramy();
+    if (maxZ != null) {
+      print("Зміна з найбільшою кількістю відремонтованих комп’ютерів: ${maxZ.kilkistKompyuteriv}");
+    }
+  }
+}
+
+class Repository<T> {
+  final List<T> _items = [];
+
+  void addItem(T item) {
+    _items.add(item);
+  }
+
+  List<T> findByCondition(bool Function(T) condition) {
+    return _items.where(condition).toList();
+  }
+
+  List<R> convertAll<R>(R Function(T) converter) {
+    return _items.map(converter).toList();
+  }
+
+  void printAll() {
+    for (var item in _items) {
+      print(item);
+    }
+  }
+}
+
+void main() {
+  
+  var maisternya = Maisternya("КомпСервіс", "вул. Грушевського, 25");
+  maisternya.dodatyZminu(Zmina(12));
+  maisternya.dodatyZminu(Zmina(20));
+  maisternya.dodatyZminu(Zmina(17));
+
+  maisternya.pokazatyInformatsiyu();
+
+  print("\n=== Використання generic-класу ===");
+
+  var repo = Repository<Zmina>();
+  repo.addItem(Zmina(10));
+  repo.addItem(Zmina(22));
+  repo.addItem(Zmina(7));
+
+  print("Усі зміни в репозиторії:");
+  repo.printAll();
+
+  var bigShifts = repo.findByCondition((z) => z.kilkistKompyuteriv > 10);
+  print("\nЗміни з кількістю > 10:");
+  for (var z in bigShifts) {
+    print(z);
+  }
+
+  
+  var onlyNumbers = repo.convertAll<int>((z) => z.kilkistKompyuteriv);
+  print("\nТільки кількість комп’ютерів:");
+  print(onlyNumbers);
+}

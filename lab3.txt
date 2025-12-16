@@ -1,0 +1,97 @@
+
+class Zmina {
+  int _kilkistKompyuteriv; 
+
+  // Конструктор
+  Zmina(this._kilkistKompyuteriv);
+
+  int get kilkistKompyuteriv => _kilkistKompyuteriv;
+
+  set kilkistKompyuteriv(int value) {
+    if (value >= 0) {
+      _kilkistKompyuteriv = value;
+    } else {
+      print("Кількість не може бути від’ємною!");
+    }
+  }
+
+  @override
+  String toString() {
+    return "Зміна: $_kilkistKompyuteriv відремонтованих комп’ютерів";
+  }
+}
+
+class Maisternya {
+  String _nazva;
+  String _adres;
+  List<Zmina> _zminy = [];
+
+  // Конструктор
+  Maisternya(this._nazva, this._adres);
+
+  
+  String get nazva => _nazva;
+  set nazva(String value) => _nazva = value;
+
+  String get adres => _adres;
+  set adres(String value) => _adres = value;
+
+ 
+  void dodatyZminu(Zmina zmina) {
+    _zminy.add(zmina);
+  }
+
+  
+  int zahalnaKilkistKompyuteriv() {
+    int sum = 0;
+    for (var z in _zminy) {
+      sum += z.kilkistKompyuteriv;
+    }
+    return sum;
+  }
+
+  Zmina? zminaZMaxKompyuteramy() {
+    if (_zminy.isEmpty) return null;
+    Zmina maxZmina = _zminy[0];
+    for (var z in _zminy) {
+      if (z.kilkistKompyuteriv > maxZmina.kilkistKompyuteriv) {
+        maxZmina = z;
+      }
+    }
+    return maxZmina;
+  }
+
+ 
+  int dovzhynaVulytsi() {
+    return _adres.length;
+  }
+
+ 
+  void pokazatyInformatsiyu() {
+    print("Майстерня: $_nazva");
+    print("Адреса: $_adres");
+    print("Зміни:");
+    for (var z in _zminy) {
+      print(" - ${z.kilkistKompyuteriv} комп’ютерів");
+    }
+    print("Загальна кількість відремонтованих комп’ютерів: ${zahalnaKilkistKompyuteriv()}");
+    print("Довжина назви вулиці: ${dovzhynaVulytsi()}");
+
+    var maxZ = zminaZMaxKompyuteramy();
+    if (maxZ != null) {
+      print("Зміна з найбільшою кількістю відремонтованих комп’ютерів: ${maxZ.kilkistKompyuteriv}");
+    }
+  }
+}
+
+
+void main() {
+ 
+  var maisternya = Maisternya("КомпСервіс", "вул. Природна, 10");
+
+  maisternya.dodatyZminu(Zmina(12));
+  maisternya.dodatyZminu(Zmina(20));
+  maisternya.dodatyZminu(Zmina(17));
+
+  maisternya.pokazatyInformatsiyu();
+}

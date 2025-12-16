@@ -1,0 +1,36 @@
+import 'dart:math';
+
+void main() {
+  double y = 4.6 * 10;
+  double z = 36.6 / 10;
+  double xStart = 1.23 * 10;
+  double xEnd = xStart + 10;
+  double dx = 1.0;
+
+  Function tabulate = outer(xStart, xEnd, y, z, dx);
+  tabulate();
+}
+
+Function outer(double xStart, double xEnd, double y, double z, double dx) {
+  Function b = (double x, double y, double z) {
+    return x *
+        (((y + atan(pow((x * x + z).abs(), 0.1))) /
+                (2 + pow(sin(pow(y, 3)), 2))) +
+            exp(-(x + z) / y));
+  };
+
+  return () {
+    print("Табулювання функції a=f(x,y,z,b):");
+    print("y=$y, z=$z\n");
+
+    for (double x = xStart; x <= xEnd; x += dx) {
+      double bVal = b(x, y, z);
+      double a =
+          pow((1 + y), 2) *
+          (((pow((x + y).abs(), 0.3) / (pow(bVal, 2)) + z)) /
+              (1 + exp(-(x - z)) + pow(y.abs(), 0.43)));
+
+      print("x=${x.toStringAsFixed(2)}  a=${a.toStringAsFixed(5)}");
+    }
+  };
+}

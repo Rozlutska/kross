@@ -1,0 +1,94 @@
+
+abstract class NavchalnyiZaklad {
+  String nazva;
+  List<String> students = [];
+
+  NavchalnyiZaklad(this.nazva);
+
+  void dodatyStudenta(String imya);
+  void pokazatyStudentiv();
+  void informatsiyaProZaklad();
+}
+
+class Koledzh implements NavchalnyiZaklad {
+  @override
+  String nazva;
+
+  @override
+  List<String> students = [];
+
+  int tryvalistNavchannya; 
+
+  Koledzh(this.nazva, this.tryvalistNavchannya);
+
+  @override
+  void dodatyStudenta(String imya) {
+    students.add(imya);
+  }
+
+  @override
+  void pokazatyStudentiv() {
+    print("Студенти коледжу '$nazva':");
+    for (var s in students) {
+      print(" - $s");
+    }
+  }
+
+  @override
+  void informatsiyaProZaklad() {
+    print("Коледж '$nazva' (тривалість навчання: $tryvalistNavchannya років)");
+  }
+}
+
+class Universytet implements NavchalnyiZaklad {
+  @override
+  String nazva;
+
+  @override
+  List<String> students = [];
+
+  int kilkistFakultetiv; 
+
+  Universytet(this.nazva, this.kilkistFakultetiv);
+
+  @override
+  void dodatyStudenta(String imya) {
+    students.add(imya);
+  }
+
+  @override
+  void pokazatyStudentiv() {
+    print("Студенти університету '$nazva':");
+    for (var s in students) {
+      print(" - $s");
+    }
+  }
+
+  @override
+  void informatsiyaProZaklad() {
+    print("Університет '$nazva' має $kilkistFakultetiv факультетів.");
+  }
+}
+
+
+void main() {
+  var koledzh = Koledzh("Технічний коледж", 3);
+  var universytet = Universytet("Національний лісотехнічний університет України", 8);
+
+  
+  koledzh.dodatyStudenta("Мельник Назарій");
+  koledzh.dodatyStudenta("Назар Михайло");
+
+  universytet.dodatyStudenta("Розлуцька Олександра");
+  universytet.dodatyStudenta("Савка Юлія");
+
+
+  print("=== Інформація про навчальні заклади ===");
+  koledzh.informatsiyaProZaklad();
+  universytet.informatsiyaProZaklad();
+
+  print("\n=== Списки студентів ===");
+  koledzh.pokazatyStudentiv();
+  print("");
+  universytet.pokazatyStudentiv();
+}

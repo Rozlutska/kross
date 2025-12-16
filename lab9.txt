@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Lab 9 Variant 4',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Лабораторна робота №9 (Варіант 4)'),
+          backgroundColor: Colors.teal,
+        ),
+        body: const Lab9Layout(),
+      ),
+    );
+  }
+}
+
+class Lab9Layout extends StatelessWidget {
+  const Lab9Layout({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Параметри з Варіанту 4
+    const double a = 100;
+    const double n = 5;
+    const double k = 200;
+    const double g = 400;
+    const double b = 200;
+    const double e = 300;
+    const double h = 450;
+    const double m = 450;
+    const double d = 250;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.vertical,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Container(
+          color: Colors.white,
+          padding: const EdgeInsets.only(bottom: 50, right: 50),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Відступ зверху
+              const SizedBox(height: a),
+
+              // 2. Перший рядок блоків
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(width: n),
+
+                  // ВЛАСНИЙ STATEFUL ВІДЖЕТ 1
+                  const MyInteractiveBlock(
+                    text: "Ще не вмерла\nУкраїна, і\nслава, і воля,\nще нам, браття...",
+                    width: k,
+                    initialColor: Colors.yellow,
+                    textColor: Colors.red,
+                  ),
+
+                  const SizedBox(width: 20),
+
+                  // ВЛАСНИЙ STATEFUL ВІДЖЕТ 2
+                  const MyInteractiveBlock(
+                    text: "Згинуть наші вороженьки,\nяк роса на сонці,\nзапануєм і ми, браття, у\nсвоїй сторонці.",
+                    width: g,
+                    height: b,
+                    initialColor: Colors.lightBlue,
+                    textColor: Colors.red,
+                  ),
+                ],
+              ),
+
+              // 3. Відступ по вертикалі
+              const SizedBox(height: e),
+
+              // 4. Другий рядок
+              Row(
+                children: [
+                  const SizedBox(width: h),
+
+                  // ВЛАСНИЙ STATEFUL ВІДЖЕТ 3
+                  const MyInteractiveBlock(
+                    text: "І покажем, що ми, браття,\nкозацького роду.",
+                    width: m,
+                    height: d,
+                    initialColor: Colors.white,
+                    textColor: Colors.red,
+                    hasBorder: true,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --- ВЛАСНИЙ ВІДЖЕТ ---
+class MyInteractiveBlock extends StatefulWidget {
+  final String text;
+  final double width;
+  final double? height;
+  final Color initialColor;
+  final Color textColor;
+  final bool hasBorder;
+
+  const MyInteractiveBlock({
+    super.key,
+    required this.text,
+    required this.width,
+    this.height,
+    required this.initialColor,
+    this.textColor = Colors.black,
+    this.hasBorder = false,
+  });
+
+  @override
+  State<MyInteractiveBlock> createState() => _MyInteractiveBlockState();
+}
+
+class _MyInteractiveBlockState extends State<MyInteractiveBlock> {
+  late Color currentColor;
+
+  @override
+  void initState() {
+    super.initState();
+    currentColor = widget.initialColor;
+  }
+
+  void changeColor() {
+    setState(() {
+      // ВИПРАВЛЕНО: додано фігурні дужки { } для кожного if/else
+      if (currentColor == widget.initialColor) {
+        if (widget.initialColor == Colors.yellow) {
+          currentColor = Colors.orange;
+        } else if (widget.initialColor == Colors.lightBlue) {
+          currentColor = Colors.greenAccent;
+        } else {
+          currentColor = Colors.grey[300]!;
+        }
+      } else {
+        currentColor = widget.initialColor;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: changeColor,
+      child: Container(
+        width: widget.width,
+        height: widget.height,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: currentColor,
+          border: widget.hasBorder ? Border.all(color: Colors.black, width: 2) : null,
+          boxShadow: [
+            if (currentColor != widget.initialColor)
+              BoxShadow(
+                // ВИПРАВЛЕНО: .withValues(alpha: 0.2) замість .withOpacity(0.2)
+                color: Colors.black.withValues(alpha: 0.2), 
+                blurRadius: 10,
+                offset: const Offset(0, 5),
+              )
+          ],
+        ),
+        child: Text(
+          widget.text,
+          style: TextStyle(
+            color: widget.textColor,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+}

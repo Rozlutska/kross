@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Використання віджету MaterialApp для стилю Material Design 
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Lab 8 Variant 4',
+      // Home визначає базовий віджет, тут це Scaffold [cite: 1068]
+      home: Scaffold(
+        // AppBar - верхня панель у стилі Material Design 
+        appBar: AppBar(
+          title: const Text('Лабораторна робота №8 (Варіант 4)'),
+          backgroundColor: Colors.teal,
+        ),
+        // Body - основний вміст сторінки [cite: 1084]
+        body: const Lab8Layout(),
+      ),
+    );
+  }
+}
+
+// Головний віджет розмітки
+class Lab8Layout extends StatelessWidget {
+  const Lab8Layout({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Параметри з Варіанту 4 (Lab 6)
+    const double a = 100;
+    const double n = 5;
+    const double k = 200;
+    const double g = 400;
+    const double b = 200;
+    const double e = 300;
+    const double h = 450;
+    const double m = 450;
+    const double d = 250;
+
+    // Скрол для великих елементів
+    return SingleChildScrollView(
+      scrollDirection: Axis.vertical,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Container(
+          color: Colors.white,
+          padding: const EdgeInsets.only(bottom: 50, right: 50),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Відступ зверху (a)
+              const SizedBox(height: a),
+
+              // 2. Перший рядок блоків
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(width: n), // Відступ n
+
+                  // ВЛАСНИЙ ВІДЖЕТ 1 (Жовтий)
+                  const MyCustomBlock(
+                    text: "Ще не вмерла\nУкраїна, і\nслава, і воля,\nще нам, браття...",
+                    width: k,
+                    // height не передаємо, щоб він був "min" (автоматичний)
+                    backgroundColor: Colors.yellow,
+                    textColor: Colors.red, // Вимога варіанту 4
+                  ),
+
+                  const SizedBox(width: 20),
+
+                  // ВЛАСНИЙ ВІДЖЕТ 2 (Синій)
+                  const MyCustomBlock(
+                    text: "Згинуть наші вороженьки,\nяк роса на сонці,\nзапануєм і ми, браття, у\nсвоїй сторонці.",
+                    width: g,
+                    height: b,
+                    backgroundColor: Colors.lightBlue,
+                    textColor: Colors.red,
+                  ),
+                ],
+              ),
+
+              // 3. Відступ по вертикалі (e)
+              const SizedBox(height: e),
+
+              // 4. Другий рядок
+              Row(
+                children: [
+                  const SizedBox(width: h), // Відступ h
+
+                  // ВЛАСНИЙ ВІДЖЕТ 3 (Білий з рамкою)
+                  const MyCustomBlock(
+                    text: "І покажем, що ми, браття,\nкозацького роду.",
+                    width: m,
+                    height: d,
+                    backgroundColor: Colors.white,
+                    textColor: Colors.red,
+                    hasBorder: true,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --- ВЛАСНИЙ ВІДЖЕТ (успадкований від StatelessWidget) ---
+// Виконує завдання: "створення власних віджетів... з передачею даних" [cite: 934, 1022]
+class MyCustomBlock extends StatelessWidget {
+  // Властивості для передачі даних через конструктор
+  final String text;
+  final double width;
+  final double? height; // Може бути null
+  final Color backgroundColor;
+  final Color textColor;
+  final bool hasBorder;
+
+  // Конструктор з іменованими параметрами 
+  const MyCustomBlock({
+    super.key,
+    required this.text,
+    required this.width,
+    this.height, // Якщо null, контейнер підлаштується під вміст (min)
+    required this.backgroundColor,
+    this.textColor = Colors.black, // Значення за замовчуванням
+    this.hasBorder = false,
+  });
+
+  // Метод build створює ієрархію віджетів 
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        // Додаємо рамку, якщо hasBorder = true, або прозору
+        border: hasBorder ? Border.all(color: Colors.black, width: 2) : null,
+      ),
+      // Використання віджету Text зі стилізацією [cite: 1028]
+      child: Text(
+        text,
+        style: TextStyle(
+          color: textColor,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}

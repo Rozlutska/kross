@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Lab 7 Variant 4',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Лаб 7 (Варіант 4)'),
+          backgroundColor: Colors.blueGrey,
+        ),
+        body: const Lab7Variant4(),
+      ),
+    );
+  }
+}
+
+class Lab7Variant4 extends StatelessWidget {
+  const Lab7Variant4({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Змінні згідно з Варіантом 4 [cite: 911]
+    const double a = 30; // Відступ жовтого фону
+    const double b = 40; // Відступ червоного шару
+    const double c = 60; // Висота синього шару (згідно схеми)
+
+    // Для кращої візуалізації в DartPad я додав множник, 
+    // бо 60px - це дуже мало для синього блоку. 
+    // Якщо треба суворо 60px, змініть multiplier на 1.0.
+    const double multiplier = 4.0; 
+    const double visualC = c * multiplier; 
+
+    return Center(
+      child: Container(
+        // Обмежимо загальний розмір для наочності на екрані
+        width: 400,
+        height: 500,
+        color: Colors.white, // Колір за межами завдання
+        child: Stack(
+          children: [
+            // 1. Жовтий фон (Base Layer)
+            Container(
+              width: double.infinity,
+              height: double.infinity,
+              color: Colors.yellowAccent,
+            ),
+
+            // 2. Червоний шар (Red Layer)
+            // Зсунутий на 'a' зверху та зліва
+            Positioned(
+              top: a,
+              left: a,
+              right: 0, // Розтягуємо до правого краю
+              bottom: 0, // Розтягуємо до низу (або можна обмежити)
+              child: Container(
+                color: Colors.red,
+              ),
+            ),
+
+            // 3. Синій шар (Blue Layer)
+            // Зсунутий відносно червоного на 'b'
+            // Абсолютний зсув: a + b
+            Positioned(
+              top: a + b,
+              left: a + b,
+              right: 0,
+              height: visualC, // Висота c (з множником для краси)
+              child: Container(
+                color: Colors.lightBlue,
+              ),
+            ),
+
+            // 4. Текст "good" (Text Layer)
+            // Розміщений у червоній смузі зліва
+            Positioned(
+              top: a + b + 20, // Трохи нижче початку синього блоку
+              left: a + (b / 2) - 8, // Центруємо в червоній смузі шириною 'b'
+              child: const Column(
+                children: [
+                  Text("g", style: TextStyle(color: Colors.white, fontSize: 18, fontStyle: FontStyle.italic)),
+                  Text("o", style: TextStyle(color: Colors.white, fontSize: 18, fontStyle: FontStyle.italic)),
+                  Text("o", style: TextStyle(color: Colors.white, fontSize: 18, fontStyle: FontStyle.italic)),
+                  Text("d", style: TextStyle(color: Colors.white, fontSize: 18, fontStyle: FontStyle.italic)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
